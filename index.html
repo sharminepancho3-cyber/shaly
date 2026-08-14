@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHALY — Beauty & Self-Care Studio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{
+    --pink:#f47fa8;
+    --deep:#8f3d60;
+    --rose:#c9577d;
+    --light:#fff6f9;
+    --soft:#ffe5ee;
+    --cream:#fffdfc;
+    --text:#432936;
+    --muted:#866a76;
+    --white:#ffffff;
+    --shadow:0 18px 45px rgba(143,61,96,.13);
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"DM Sans",sans-serif;
+    background:var(--light);
+    color:var(--text);
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid #f4dce5;
+}
+
+.navbar{
+    max-width:1400px;
+    margin:auto;
+    height:82px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+}
+
+.logo{
+    font-family:"Playfair Display",serif;
+    font-size:32px;
+    color:var(--deep);
+    letter-spacing:3px;
+    cursor:pointer;
+}
+
+.logo span{
+    color:var(--pink);
+}
+
+.nav-links{
+    display:flex;
+    gap:8px;
+    list-style:none;
+}
+
+.nav-links button{
+    border:0;
+    background:transparent;
+    padding:12px 15px;
+    font-weight:700;
+    color:#624552;
+    cursor:pointer;
+    border-radius:30px;
+    transition:.25s;
+}
+
+.nav-links button:hover,
+.nav-links button.active{
+    background:var(--soft);
+    color:var(--deep);
+}
+
+.nav-actions{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.icon-btn{
+    position:relative;
+    border:1px solid #f1d5df;
+    background:white;
+    width:43px;
+    height:43px;
+    border-radius:50%;
+    cursor:pointer;
+    color:var(--deep);
+    font-size:18px;
+    transition:.25s;
+}
+
+.icon-btn:hover{
+    background:var(--soft);
+    transform:translateY(-2px);
+}
+
+.badge{
+    position:absolute;
+    top:-4px;
+    right:-2px;
+    background:var(--deep);
+    color:white;
+    font-size:10px;
+    width:19px;
+    height:19px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    font-weight:bold;
+}
+
+.mobile-menu{
+    display:none;
+}
+
+/* ================= PAGE SYSTEM ================= */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* ================= HOME ================= */
+
+.hero{
+    max-width:1400px;
+    margin:28px auto 0;
+    padding:25px 28px;
+}
+
+.hero-box{
+    min-height:580px;
+    border-radius:40px;
+    overflow:hidden;
+    position:relative;
+    display:flex;
+    align-items:center;
+    background:
+      linear-gradient(90deg,rgba(67,41,54,.86),rgba(67,41,54,.25)),
+      url("https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1800&q=90")
+      center/cover;
+}
+
+.hero-content{
+    width:600px;
+    padding:65px;
+    color:white;
+}
+
+.eyebrow{
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:17px;
+    color:#ffd4e3;
+}
+
+.hero h1{
+    font-family:"Playfair Display",serif;
+    font-size:68px;
+    line-height:1;
+    margin-bottom:24px;
+}
+
+.hero p{
+    font-size:17px;
+    line-height:1.8;
+    max-width:500px;
+    color:#fff1f6;
+}
+
+.primary-btn{
+    border:0;
+    padding:15px 25px;
+    background:var(--deep);
+    color:white;
+    border-radius:30px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.primary-btn:hover{
+    background:#713049;
+    transform:translateY(-2px);
+}
+
+.hero-buttons{
+    display:flex;
+    gap:12px;
+    margin-top:30px;
+}
+
+.light-btn{
+    background:white;
+    color:var(--deep);
+}
+
+/* ================= HOME PRODUCT DETAILS ================= */
+
+.section{
+    max-width:1400px;
+    margin:70px auto;
+    padding:0 28px;
+}
+
+.section-heading{
+    display:flex;
+    align-items:end;
+    justify-content:space-between;
+    margin-bottom:25px;
+}
+
+.section-heading h2{
+    font-family:"Playfair Display",serif;
+    font-size:42px;
+    color:var(--deep);
+}
+
+.section-heading p{
+    color:var(--muted);
+    max-width:450px;
+    line-height:1.6;
+}
+
+.home-products{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.product-card{
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    border:1px solid #f2dce4;
+    transition:.3s;
+    position:relative;
+}
+
+.product-card:hover{
+    transform:translateY(-7px);
+    box-shadow:var(--shadow);
+}
+
+.product-image{
+    height:260px;
+    position:relative;
+    overflow:hidden;
+    background:#f9e8ee;
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.product-card:hover img{
+    transform:scale(1.05);
+}
+
+.product-tag{
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:white;
+    color:var(--deep);
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:800;
+}
+
+.heart{
+    position:absolute;
+    top:12px;
+    right:12px;
+    border:0;
+    background:rgba(255,255,255,.9);
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:17px;
+}
+
+.product-info{
+    padding:20px;
+}
+
+.category-label{
+    color:var(--pink);
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:1.4px;
+}
+
+.product-info h3{
+    margin:7px 0;
+    font-family:"Playfair Display",serif;
+    font-size:21px;
+}
+
+.product-description{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+    min-height:42px;
+}
+
+.price-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:15px;
+}
+
+.price{
+    color:var(--deep);
+    font-weight:800;
+    font-size:18px;
+}
+
+.add-btn{
+    border:0;
+    background:var(--soft);
+    color:var(--deep);
+    padding:10px 15px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.add-btn:hover{
+    background:var(--pink);
+    color:white;
+}
+
+/* ================= DEALS ================= */
+
+.deal-banner{
+    background:linear-gradient(135deg,#9c4667,#d66f95);
+    color:white;
+    border-radius:30px;
+    padding:38px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    align-items:center;
+}
+
+.deal-banner h2{
+    font-family:"Playfair Display",serif;
+    font-size:42px;
+}
+
+.deal-banner p{
+    margin:12px 0 20px;
+    line-height:1.7;
+}
+
+.deal-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.deal-item{
+    background:rgba(255,255,255,.13);
+    padding:18px;
+    border-radius:18px;
+}
+
+.deal-item strong{
+    display:block;
+    font-size:22px;
+}
+
+/* ================= CATEGORIES ================= */
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:15px;
+}
+
+.category{
+    border:1px solid #f0d6df;
+    background:white;
+    padding:28px 15px;
+    border-radius:22px;
+    text-align:center;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.category:hover{
+    background:var(--soft);
+    transform:translateY(-5px);
+}
+
+.category-icon{
+    font-size:32px;
+    margin-bottom:12px;
+}
+
+.category strong{
+    color:var(--deep);
+}
+
+/* ================= SHOP ================= */
+
+.shop-header{
+    background:#fff0f5;
+    padding:70px 28px;
+    text-align:center;
+}
+
+.shop-header h1{
+    font-family:"Playfair Display",serif;
+    font-size:55px;
+    color:var(--deep);
+}
+
+.shop-header p{
+    color:var(--muted);
+    margin-top:10px;
+}
+
+.shop-controls{
+    max-width:1400px;
+    margin:35px auto;
+    padding:0 28px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.search{
+    flex:1;
+    min-width:250px;
+    border:1px solid #efd5df;
+    padding:15px 20px;
+    border-radius:30px;
+    outline:none;
+    background:white;
+}
+
+.filter-btn{
+    border:1px solid #efd5df;
+    background:white;
+    padding:13px 20px;
+    border-radius:30px;
+    cursor:pointer;
+    color:var(--deep);
+    font-weight:700;
+}
+
+.filter-btn.active,
+.filter-btn:hover{
+    background:var(--deep);
+    color:white;
+}
+
+.shop-grid{
+    max-width:1400px;
+    margin:0 auto 80px;
+    padding:0 28px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+/* ================= ABOUT ================= */
+
+.about{
+    max-width:1100px;
+    margin:80px auto;
+    padding:0 25px;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about-img{
+    border-radius:35px;
+    overflow:hidden;
+    height:500px;
+}
+
+.about-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.about h1{
+    font-family:"Playfair Display",serif;
+    font-size:55px;
+    color:var(--deep);
+    margin-bottom:20px;
+}
+
+.about p{
+    color:var(--muted);
+    line-height:1.9;
+    margin-bottom:18px;
+}
+
+.about-points{
+    display:grid;
+    gap:13px;
+    margin-top:25px;
+}
+
+.about-point{
+    padding:18px;
+    background:white;
+    border-radius:17px;
+    border-left:4px solid var(--pink);
+}
+
+/* ================= REVIEWS ================= */
+
+.reviews{
+    max-width:1250px;
+    margin:75px auto;
+    padding:0 25px;
+}
+
+.review-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.review{
+    background:white;
+    border:1px solid #f1dce4;
+    padding:28px;
+    border-radius:25px;
+}
+
+.stars{
+    color:#e56d93;
+    letter-spacing:3px;
+    margin-bottom:18px;
+}
+
+.review p{
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.reviewer{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-top:20px;
+}
+
+.avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:var(--soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    color:var(--deep);
+}
+
+/* ================= CONTACT ================= */
+
+.contact{
+    max-width:1100px;
+    margin:75px auto;
+    padding:0 25px;
+}
+
+.contact-box{
+    background:white;
+    border-radius:30px;
+    padding:40px;
+    box-shadow:var(--shadow);
+}
+
+.contact h1{
+    font-family:"Playfair Display",serif;
+    color:var(--deep);
+    font-size:48px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-top:25px;
+}
+
+.input,
+.textarea{
+    width:100%;
+    padding:15px 17px;
+    border:1px solid #edd6df;
+    border-radius:15px;
+    outline:none;
+    font-family:inherit;
+}
+
+.textarea{
+    min-height:150px;
+    resize:vertical;
+    grid-column:1/-1;
+}
+
+/* ================= MODALS ================= */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(47,25,35,.55);
+    z-index:3000;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:100%;
+    max-width:480px;
+    background:white;
+    border-radius:30px;
+    padding:35px;
+    position:relative;
+    max-height:90vh;
+    overflow-y:auto;
+}
+
+.modal-box.large{
+    max-width:700px;
+}
+
+.modal-close{
+    position:absolute;
+    top:17px;
+    right:17px;
+    border:0;
+    background:var(--soft);
+    color:var(--deep);
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.modal h2{
+    font-family:"Playfair Display",serif;
+    color:var(--deep);
+    font-size:34px;
+    margin-bottom:7px;
+}
+
+.modal-subtitle{
+    color:var(--muted);
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:7px;
+}
+
+.full-btn{
+    width:100%;
+    margin-top:10px;
+}
+
+.switch{
+    text-align:center;
+    margin-top:18px;
+    color:var(--muted);
+    font-size:14px;
+}
+
+.switch button{
+    border:0;
+    background:none;
+    color:var(--deep);
+    font-weight:800;
+    cursor:pointer;
+}
+
+/* ================= CART ================= */
+
+.cart-item{
+    display:flex;
+    gap:15px;
+    padding:16px 0;
+    border-bottom:1px solid #f1e0e6;
+}
+
+.cart-item img{
+    width:75px;
+    height:75px;
+    border-radius:15px;
+    object-fit:cover;
+}
+
+.cart-details{
+    flex:1;
+}
+
+.cart-details h4{
+    font-family:"Playfair Display",serif;
+    color:var(--deep);
+}
+
+.cart-details small{
+    color:var(--muted);
+}
+
+.qty{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:8px;
+}
+
+.qty button{
+    width:25px;
+    height:25px;
+    border:0;
+    background:var(--soft);
+    color:var(--deep);
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.remove{
+    border:0;
+    background:none;
+    color:#b34d6e;
+    cursor:pointer;
+    font-size:12px;
+}
+
+.cart-total{
+    display:flex;
+    justify-content:space-between;
+    font-weight:800;
+    font-size:20px;
+    margin:25px 0;
+    color:var(--deep);
+}
+
+.empty{
+    text-align:center;
+    color:var(--muted);
+    padding:35px 10px;
+}
+
+/* ================= HISTORY ================= */
+
+.history-item{
+    background:#fff6f9;
+    padding:20px;
+    border-radius:18px;
+    margin-bottom:12px;
+    border:1px solid #f2dce4;
+}
+
+.history-item strong{
+    color:var(--deep);
+}
+
+.history-item p{
+    color:var(--muted);
+    margin-top:6px;
+}
+
+/* ================= LOGIN STATUS ================= */
+
+.user-name{
+    background:var(--soft);
+    color:var(--deep);
+    padding:10px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:var(--deep);
+    color:white;
+    padding:15px 20px;
+    border-radius:15px;
+    box-shadow:var(--shadow);
+    z-index:5000;
+    transform:translateY(100px);
+    opacity:0;
+    transition:.35s;
+}
+
+.toast.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#432936;
+    color:#fcecf2;
+    padding:50px 28px 30px;
+}
+
+.footer-content{
+    max-width:1400px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:40px;
+}
+
+.footer-logo{
+    font-family:"Playfair Display",serif;
+    font-size:35px;
+}
+
+footer p{
+    color:#d8bbc7;
+    line-height:1.7;
+    margin-top:12px;
+}
+
+footer h4{
+    margin-bottom:15px;
+}
+
+footer ul{
+    list-style:none;
+}
+
+footer li{
+    margin:9px 0;
+    color:#d8bbc7;
+    cursor:pointer;
+}
+
+.copyright{
+    max-width:1400px;
+    margin:35px auto 0;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.1);
+    font-size:12px;
+    color:#c5a8b5;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px){
+    .home-products,
+    .shop-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .category-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .mobile-menu{
+        display:block;
+    }
+}
+
+@media(max-width:750px){
+    .hero-content{
+        padding:35px;
+    }
+
+    .hero h1{
+        font-size:47px;
+    }
+
+    .hero-box{
+        min-height:520px;
+    }
+
+    .home-products,
+    .shop-grid,
+    .review-grid,
+    .about-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .deal-banner{
+        grid-template-columns:1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .textarea{
+        grid-column:auto;
+    }
+
+    .footer-content{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:520px){
+    .navbar{
+        padding:0 15px;
+    }
+
+    .logo{
+        font-size:25px;
+    }
+
+    .hero,
+    .section{
+        padding:0 15px;
+    }
+
+    .home-products,
+    .shop-grid,
+    .review-grid,
+    .about-grid,
+    .category-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero-content{
+        padding:28px;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .deal-list{
+        grid-template-columns:1fr;
+    }
+
+    .shop-controls{
+        padding:0 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+
+<header>
+<nav class="navbar">
+
+    <div class="logo" onclick="showPage('home')">
+        SHAL<span>Y</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><button class="active" onclick="showPage('home')">Home</button></li>
+        <li><button onclick="showPage('about')">About Us</button></li>
+        <li><button onclick="showPage('shop')">Shop</button></li>
+        <li><button onclick="showPage('reviews')">Reviews</button></li>
+        <li><button onclick="showPage('contact')">Contact Us</button></li>
+    </ul>
+
+    <div class="nav-actions">
+
+        <div id="userArea"></div>
+
+        <button class="icon-btn" onclick="openHistory()" title="Purchase History">
+            ♡
+        </button>
+
+        <button class="icon-btn" onclick="openCart()" title="Shopping Cart">
+            🛍
+            <span class="badge" id="cartCount">0</span>
+        </button>
+
+        <button class="icon-btn mobile-menu" onclick="openLogin()">
+            ☰
+        </button>
+
+    </div>
+
+</nav>
+</header>
+
+
+<!-- ================= HOME PAGE ================= -->
+
+<main id="home" class="page active">
+
+<section class="hero">
+    <div class="hero-box">
+        <div class="hero-content">
+
+            <div class="eyebrow">SHALY BEAUTY STUDIO</div>
+
+            <h1>Little rituals.<br>Beautiful moments.</h1>
+
+            <p>
+                Your pink beauty corner for relaxing foot-spa essentials,
+                styling tools, nourishing lotions and clever accessories
+                designed for everyday self-care.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="showPage('shop')">
+                    Explore Collection
+                </button>
+
+                <button class="primary-btn light-btn" onclick="scrollToDeals()">
+                    View Deals
+                </button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- PRODUCT DETAILS DIRECTLY ON HOME -->
+
+<section class="section">
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow" style="color:#c9577d;">SHALY PICKS</div>
+            <h2>Our beauty shelf</h2>
+        </div>
+
+        <p>
+            Discover our favorite self-care products, complete with
+            product details right here on the home page.
+        </p>
+    </div>
+
+    <div class="home-products" id="homeProducts"></div>
+
+</section>
+
+
+<!-- DEALS -->
+
+<section class="section" id="deals">
+
+    <div class="deal-banner">
+
+        <div>
+            <div class="eyebrow">TODAY'S SHALY DEALS</div>
+            <h2>Pretty things,<br>prettier prices.</h2>
+
+            <p>
+                Treat yourself without making your wallet sad.
+                Check our rotating beauty deals and bundle offers.
+            </p>
+
+            <button class="primary-btn light-btn" onclick="showPage('shop')">
+                Shop Deals
+            </button>
+        </div>
+
+        <div class="deal-list">
+
+            <div class="deal-item">
+                <strong>20% OFF</strong>
+                Foot Spa Collection
+            </div>
+
+            <div class="deal-item">
+                <strong>15% OFF</strong>
+                Hair Styling Tools
+            </div>
+
+            <div class="deal-item">
+                <strong>BUY 2</strong>
+                Lotion Accessories
+            </div>
+
+            <div class="deal-item">
+                <strong>₱99</strong>
+                Selected Beauty Tools
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SHOP BY CATEGORY -->
+
+<section class="section">
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow" style="color:#c9577d;">BROWSE YOUR WAY</div>
+            <h2>Shop by category</h2>
+        </div>
+    </div>
+
+    <div class="category-grid">
+
+        <div class="category" onclick="filterCategory('Foot Spa')">
+            <div class="category-icon">🛁</div>
+            <strong>Foot Spa</strong>
+        </div>
+
+        <div class="category" onclick="filterCategory('Hair Styling')">
+            <div class="category-icon">♨️</div>
+            <strong>Hair Styling</strong>
+        </div>
+
+        <div class="category" onclick="filterCategory('Lotion')">
+            <div class="category-icon">🧴</div>
+            <strong>Lotions</strong>
+        </div>
+
+        <div class="category" onclick="filterCategory('Combs')">
+            <div class="category-icon">💇</div>
+            <strong>Combs</strong>
+        </div>
+
+        <div class="category" onclick="filterCategory('Beauty Tools')">
+            <div class="category-icon">✨</div>
+            <strong>Beauty Tools</strong>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ================= ABOUT PAGE ================= -->
+
+<section id="about" class="page">
+
+<div class="about">
+
+    <div class="about-grid">
+
+        <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=90"
+                 alt="Beauty products">
+        </div>
+
+        <div>
+
+            <div class="eyebrow" style="color:#c9577d;">ABOUT SHALY</div>
+
+            <h1>Your everyday beauty corner.</h1>
+
+            <p>
+                SHALY was created for people who believe that self-care
+                does not need to be complicated. We bring together
+                practical beauty tools and relaxing essentials in one
+                soft, feminine online space.
+            </p>
+
+            <p>
+                From a relaxing foot spa after a long day to creating
+                your favorite hairstyle, SHALY makes little beauty
+                rituals easier and more enjoyable.
+            </p>
+
+            <div class="about-points">
+
+                <div class="about-point">
+                    <strong>♡ Thoughtfully selected</strong>
+                    <p>Useful products for everyday beauty routines.</p>
+                </div>
+
+                <div class="about-point">
+                    <strong>✦ Affordable beauty</strong>
+                    <p>Pretty products without unnecessary prices.</p>
+                </div>
+
+                <div class="about-point">
+                    <strong>❀ Pink by personality</strong>
+                    <p>A playful beauty experience designed around self-care.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ================= SHOP PAGE ================= -->
+
+<section id="shop" class="page">
+
+    <div class="shop-header">
+
+        <div class="eyebrow" style="color:#c9577d;">THE SHALY SHOP</div>
+
+        <h1>Find your beauty essential.</h1>
+
+        <p>
+            Explore our complete collection of self-care products.
+        </p>
+
+    </div>
+
+    <div class="shop-controls">
+
+        <input
+            id="searchInput"
+            class="search"
+            type="text"
+            placeholder="Search foot spa, lotion, curler..."
+            oninput="renderShop()"
+        >
+
+        <button class="filter-btn active" onclick="setCategory('All',this)">
+            All
+        </button>
+
+        <button class="filter-btn" onclick="setCategory('Foot Spa',this)">
+            Foot Spa
+        </button>
+
+        <button class="filter-btn" onclick="setCategory('Hair Styling',this)">
+            Hair Styling
+        </button>
+
+        <button class="filter-btn" onclick="setCategory('Lotion',this)">
+            Lotion
+        </button>
+
+        <button class="filter-btn" onclick="setCategory('Combs',this)">
+            Combs
+        </button>
+
+        <button class="filter-btn" onclick="setCategory('Beauty Tools',this)">
+            Beauty Tools
+        </button>
+
+    </div>
+
+    <div class="shop-grid" id="shopProducts"></div>
+
+</section>
+
+
+<!-- ================= REVIEWS PAGE ================= -->
+
+<section id="reviews" class="page">
+
+<div class="reviews">
+
+    <div class="section-heading">
+        <div>
+            <div class="eyebrow" style="color:#c9577d;">CUSTOMER LOVE</div>
+            <h2>What our customers say</h2>
+        </div>
+    </div>
+
+    <div class="review-grid">
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>
+                "The foot spa set made my little self-care night
+                so much better. Everything arrived nicely packed."
+            </p>
+
+            <div class="reviewer">
+                <div class="avatar">A</div>
+                <strong>Andrea</strong>
+            </div>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>
+                "I love the pink design of the store and the curling
+                iron works really well for my everyday styling."
+            </p>
+
+            <div class="reviewer">
+                <div class="avatar">M</div>
+                <strong>Maria</strong>
+            </div>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>
+                "The lotion bottles and comb accessories are cute,
+                affordable and useful. SHALY is now one of my favorites."
+            </p>
+
+            <div class="reviewer">
+                <div class="avatar">J</div>
+                <strong>Jasmine</strong>
+            </div>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>
+                "The product descriptions are really helpful because
+                I can understand what I am buying before adding it."
+            </p>
+
+            <div class="reviewer">
+                <div class="avatar">L</div>
+                <strong>Leah</strong>
+            </div>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>
+                "The beauty mixing bowl with comb is such a clever
+                little tool for my hair-care routine."
+            </p>
+
+            <div class="reviewer">
+                <div class="avatar">K</div>
+                <strong>Kyla</strong>
+            </div>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>
+                "Very pretty website and the checkout system is easy
+                to understand."
+            </p>
+
+            <div class="reviewer">
+                <div class="avatar">S</div>
+                <strong>Sofia</strong>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact" class="page">
+
+<div class="contact">
+
+    <div class="contact-box">
+
+        <div class="eyebrow" style="color:#c9577d;">WE'D LOVE TO HEAR FROM YOU</div>
+
+        <h1>Contact SHALY.</h1>
+
+        <p style="color:#866a76;margin-top:10px;">
+            Have a question about an order or product?
+            Send us a message.
+        </p>
+
+        <form onsubmit="sendMessage(event)">
+
+            <div class="form-grid">
+
+                <input class="input" required placeholder="Your name">
+
+                <input class="input" required type="email" placeholder="Email address">
+
+                <input class="input" placeholder="Order number">
+
+                <input class="input" placeholder="Subject">
+
+                <textarea class="textarea" required placeholder="Write your message..."></textarea>
+
+            </div>
+
+            <button class="primary-btn" style="margin-top:18px;">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ================= LOGIN MODAL ================= -->
+
+<div class="modal" id="loginModal">
+
+<div class="modal-box">
+
+    <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+
+    <h2>Welcome back.</h2>
+
+    <p class="modal-subtitle">
+        Log in to continue shopping at SHALY.
+    </p>
+
+    <form onsubmit="loginUser(event)">
+
+        <div class="form-group">
+            <label>Email</label>
+            <input id="loginEmail" class="input" type="email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input id="loginPassword" class="input" type="password" required>
+        </div>
+
+        <button class="primary-btn full-btn">
+            Log In
+        </button>
+
+    </form>
+
+    <div class="switch">
+        Don't have an account?
+        <button onclick="switchToRegister()">Create Account</button>
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- ================= REGISTER MODAL ================= -->
+
+<div class="modal" id="registerModal">
+
+<div class="modal-box">
+
+    <button class="modal-close" onclick="closeModal('registerModal')">×</button>
+
+    <h2>Create your SHALY account.</h2>
+
+    <p class="modal-subtitle">
+        Your cart and purchase history will be saved to your account.
+    </p>
+
+    <form onsubmit="registerUser(event)">
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input id="registerName" class="input" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input id="registerEmail" class="input" type="email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input id="registerPassword" class="input" type="password" minlength="4" required>
+        </div>
+
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input id="registerConfirm" class="input" type="password" minlength="4" required>
+        </div>
+
+        <button class="primary-btn full-btn">
+            Create Account
+        </button>
+
+    </form>
+
+    <div class="switch">
+        Already have an account?
+        <button onclick="switchToLogin()">Log In</button>
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- ================= CART MODAL ================= -->
+
+<div class="modal" id="cartModal">
+
+<div class="modal-box large">
+
+    <button class="modal-close" onclick="closeModal('cartModal')">×</button>
+
+    <h2>Your beauty bag.</h2>
+
+    <p class="modal-subtitle">
+        Your selected SHALY products.
+    </p>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">₱0</span>
+    </div>
+
+    <button class="primary-btn full-btn" onclick="checkout()">
+        Proceed to Checkout
+    </button>
+
+</div>
+
+</div>
+
+
+<!-- ================= HISTORY MODAL ================= -->
+
+<div class="modal" id="historyModal">
+
+<div class="modal-box large">
+
+    <button class="modal-close" onclick="closeModal('historyModal')">×</button>
+
+    <h2>Purchase history.</h2>
+
+    <p class="modal-subtitle">
+        Your previous SHALY orders.
+    </p>
+
+    <div id="historyItems"></div>
+
+</div>
+
+</div>
+
+
+<!-- ================= CHECKOUT MODAL ================= -->
+
+<div class="modal" id="checkoutModal">
+
+<div class="modal-box">
+
+    <button class="modal-close" onclick="closeModal('checkoutModal')">×</button>
+
+    <h2>Complete your order.</h2>
+
+    <p class="modal-subtitle">
+        You're almost there, <span id="checkoutName"></span>.
+    </p>
+
+    <form onsubmit="completePurchase(event)">
+
+        <div class="form-group">
+            <label>Delivery Address</label>
+            <input id="address" class="input" required placeholder="Complete address">
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input id="phone" class="input" required placeholder="09XXXXXXXXX">
+        </div>
+
+        <div class="form-group">
+            <label>Payment Method</label>
+
+            <select id="payment" class="input" required>
+                <option value="">Select payment method</option>
+                <option>Cash on Delivery</option>
+                <option>GCash</option>
+                <option>Bank Transfer</option>
+            </select>
+
+        </div>
+
+        <button class="primary-btn full-btn">
+            Place Order
+        </button>
+
+    </form>
+
+</div>
+
+</div>
+
+
+<!-- ================= PRODUCT DETAILS MODAL ================= -->
+
+<div class="modal" id="productModal">
+
+<div class="modal-box large">
+
+    <button class="modal-close" onclick="closeModal('productModal')">×</button>
+
+    <div id="productDetails"></div>
+
+</div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div class="toast" id="toast"></div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<div class="footer-content">
+
+    <div>
+        <div class="footer-logo">SHALY</div>
+
+        <p>
+            Beauty tools, self-care essentials and little
+            moments of relaxation — all in one pink corner.
+        </p>
+    </div>
+
+    <div>
+        <h4>Explore</h4>
+        <ul>
+            <li onclick="showPage('home')">Home</li>
+            <li onclick="showPage('shop')">Shop</li>
+            <li onclick="showPage('about')">About Us</li>
+            <li onclick="showPage('reviews')">Reviews</li>
+        </ul>
+    </div>
+
+    <div>
+        <h4>Customer Care</h4>
+        <ul>
+            <li onclick="openHistory()">Purchase History</li>
+            <li onclick="openCart()">Shopping Cart</li>
+            <li onclick="showPage('contact')">Contact Us</li>
+            <li onclick="openLogin()">My Account</li>
+        </ul>
+    </div>
+
+</div>
+
+<div class="copyright">
+    © 2026 SHALY Beauty Studio. All rights reserved.
+</div>
+
+</footer>
+
+
+<script>
+
+/* =====================================================
+   SHALY PRODUCT DATABASE — 20 PRODUCTS
+===================================================== */
+
+const products = [
+
+{
+id:1,
+name:"Rose Petal Foot Spa Bath",
+category:"Foot Spa",
+price:799,
+tag:"BEST SELLER",
+description:"Relaxing foot spa basin with a gentle massage surface for an at-home pampering session.",
+image:"https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:2,
+name:"Pink Foot Spa Roller",
+category:"Foot Spa",
+price:349,
+tag:"NEW",
+description:"Compact foot roller designed to complement your relaxing foot-care routine.",
+image:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:3,
+name:"Lavender Foot Soak",
+category:"Foot Spa",
+price:199,
+tag:"DEAL",
+description:"A calming foot-soak blend for a refreshing spa-inspired experience.",
+image:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:4,
+name:"Soft Step Foot Scrub",
+category:"Foot Spa",
+price:229,
+tag:"",
+description:"Gentle exfoliating foot-care scrub for a fresh and comfortable feeling.",
+image:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:5,
+name:"Glossy Ceramic Hair Iron",
+category:"Hair Styling",
+price:899,
+tag:"POPULAR",
+description:"Smooth ceramic styling tool designed for sleek straight hairstyles.",
+image:"https://images.unsplash.com/photo-1522338140262-f46f5913618a?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:6,
+name:"Rose Gold Hair Curler",
+category:"Hair Styling",
+price:949,
+tag:"BEST SELLER",
+description:"Easy-to-handle curling tool for soft waves and defined curls.",
+image:"https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:7,
+name:"Mini Travel Hair Iron",
+category:"Hair Styling",
+price:699,
+tag:"TRAVEL",
+description:"Compact styling iron that fits easily into your beauty bag.",
+image:"https://images.unsplash.com/photo-1598524374912-6b0b0addc7e3?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:8,
+name:"Wave Maker Curling Wand",
+category:"Hair Styling",
+price:999,
+tag:"NEW",
+description:"Slim curling wand for creating soft beach-inspired waves.",
+image:"https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:9,
+name:"Pink Silk Body Lotion",
+category:"Lotion",
+price:279,
+tag:"DEAL",
+description:"Lightweight moisturizing lotion for a soft and fresh after-shower routine.",
+image:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:10,
+name:"Vanilla Cloud Lotion",
+category:"Lotion",
+price:299,
+tag:"NEW",
+description:"A creamy body lotion with a sweet vanilla-inspired beauty experience.",
+image:"https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:11,
+name:"Pink Blossom Hand Lotion",
+category:"Lotion",
+price:189,
+tag:"",
+description:"Portable hand lotion designed for keeping hands feeling moisturized.",
+image:"https://images.unsplash.com/photo-1601049676869-702ea24cfd58?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:12,
+name:"Glow Body Butter",
+category:"Lotion",
+price:329,
+tag:"POPULAR",
+description:"Rich body butter for a cozy self-care routine after bathing.",
+image:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:13,
+name:"Wide Tooth Pink Comb",
+category:"Combs",
+price:129,
+tag:"",
+description:"Wide-tooth comb designed to help gently detangle hair.",
+image:"https://images.unsplash.com/photo-1527799820374-dcf8a06b3c9f?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:14,
+name:"Detangling Paddle Comb",
+category:"Combs",
+price:179,
+tag:"BEST SELLER",
+description:"Paddle-style comb with flexible teeth for everyday hair care.",
+image:"https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:15,
+name:"Pocket Beauty Comb",
+category:"Combs",
+price:99,
+tag:"₱99 DEAL",
+description:"Small everyday comb made to fit inside a handbag or beauty pouch.",
+image:"https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:16,
+name:"Hair Mixing Bowl + Comb",
+category:"Beauty Tools",
+price:199,
+tag:"SMART TOOL",
+description:"Convenient mixing bowl with an integrated comb for easier hair-care preparation.",
+image:"https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:17,
+name:"Silicone Beauty Mixing Bowl",
+category:"Beauty Tools",
+price:149,
+tag:"",
+description:"Flexible beauty mixing bowl for preparing hair-care products.",
+image:"https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:18,
+name:"Pink Spa Headband",
+category:"Beauty Tools",
+price:119,
+tag:"CUTE PICK",
+description:"Soft headband designed to keep hair away from your face during self-care.",
+image:"https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:19,
+name:"Beauty Tool Organizer",
+category:"Beauty Tools",
+price:399,
+tag:"NEW",
+description:"Compact organizer for keeping your SHALY beauty tools together.",
+image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=90"
+},
+
+{
+id:20,
+name:"Complete Pink Self-Care Kit",
+category:"Beauty Tools",
+price:1299,
+tag:"BUNDLE",
+description:"A curated set combining selected beauty tools for an easy at-home routine.",
+image:"https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=800&q=90"
+}
+
+];
+
+
+/* =====================================================
+   STATE
+===================================================== */
+
+let cart = JSON.parse(localStorage.getItem("shalyCart")) || [];
+let accounts = JSON.parse(localStorage.getItem("shalyAccounts")) || [];
+let currentUser = JSON.parse(localStorage.getItem("shalyCurrentUser")) || null;
+let category = "All";
+
+
+/* =====================================================
+   PAGE NAVIGATION
+===================================================== */
+
+function showPage(page){
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    const selected=document.getElementById(page);
+
+    if(selected){
+        selected.classList.add("active");
+    }
+
+    document.querySelectorAll(".nav-links button").forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+    if(page==="shop"){
+        renderShop();
+    }
+}
+
+
+/* =====================================================
+   PRODUCT CARD
+===================================================== */
+
+function productCard(product){
+
+    return `
+
+    <article class="product-card">
+
+        <div class="product-image">
+
+            <img
+                src="${product.image}"
+                alt="${product.name}"
+                loading="lazy"
+                onerror="this.src='https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=90'"
+            >
+
+            ${
+                product.tag
+                ?
+                `<div class="product-tag">${product.tag}</div>`
+                :
+                ""
+            }
+
+            <button
+                class="heart"
+                onclick="toggleFavorite(${product.id})"
+                title="Favorite">
+                ♡
+            </button>
+
+        </div>
+
+        <div class="product-info">
+
+            <div class="category-label">
+                ${product.category}
+            </div>
+
+            <h3>${product.name}</h3>
+
+            <p class="product-description">
+                ${product.description}
+            </p>
+
+            <div class="price-row">
+
+                <span class="price">
+                    ₱${product.price.toLocaleString()}
+                </span>
+
+                <button
+                    class="add-btn"
+                    onclick="addToCart(${product.id})">
+                    + Add
+                </button>
+
+            </div>
+
+            <button
+                onclick="viewProduct(${product.id})"
+                style="
+                    margin-top:12px;
+                    width:100%;
+                    border:0;
+                    background:none;
+                    color:#8f3d60;
+                    font-size:12px;
+                    font-weight:800;
+                    cursor:pointer;
+                ">
+                VIEW PRODUCT DETAILS →
+            </button>
+
+        </div>
+
+    </article>
+
+    `;
+}
+
+
+/* =====================================================
+   HOME PRODUCTS
+===================================================== */
+
+function renderHome(){
+
+    const container=document.getElementById("homeProducts");
+
+    container.innerHTML=products
+        .slice(0,8)
+        .map(productCard)
+        .join("");
+}
+
+
+/* =====================================================
+   SHOP
+===================================================== */
+
+function renderShop(){
+
+    const container=document.getElementById("shopProducts");
+
+    const search=(document.getElementById("searchInput")?.value || "")
+        .toLowerCase();
+
+    const filtered=products.filter(product=>{
+
+        const matchesCategory =
+            category==="All" ||
+            product.category===category;
+
+        const matchesSearch =
+            product.name.toLowerCase().includes(search) ||
+            product.category.toLowerCase().includes(search) ||
+            product.description.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    if(filtered.length===0){
+
+        container.innerHTML=`
+            <div class="empty" style="grid-column:1/-1;">
+                <h3>No beauty products found.</h3>
+                <p>Try another search.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML=filtered.map(productCard).join("");
+}
+
+
+function setCategory(newCategory,button){
+
+    category=newCategory;
+
+    document.querySelectorAll(".filter-btn")
+        .forEach(btn=>btn.classList.remove("active"));
+
+    if(button){
+        button.classList.add("active");
+    }
+
+    renderShop();
+}
+
+
+function filterCategory(cat){
+
+    category=cat;
+
+    showPage("shop");
+
+    document.querySelectorAll(".filter-btn")
+        .forEach(btn=>{
+
+            btn.classList.toggle(
+                "active",
+                btn.textContent.trim()===cat
+            );
+
+        });
+
+    renderShop();
+}
+
+
+/* =====================================================
+   PRODUCT DETAILS
+===================================================== */
+
+function viewProduct(id){
+
+    const product=products.find(p=>p.id===id);
+
+    document.getElementById("productDetails").innerHTML=`
+
+        <img
+            src="${product.image}"
+            alt="${product.name}"
+            style="
+                width:100%;
+                height:320px;
+                object-fit:cover;
+                border-radius:22px;
+            "
+        >
+
+        <div style="margin-top:25px;">
+
+            <div class="category-label">
+                ${product.category}
+            </div>
+
+            <h2 style="margin-top:7px;">
+                ${product.name}
+            </h2>
+
+            <div style="
+                font-size:24px;
+                font-weight:800;
+                color:#8f3d60;
+                margin:15px 0;
+            ">
+                ₱${product.price.toLocaleString()}
+            </div>
+
+            <p style="
+                color:#866a76;
+                line-height:1.8;
+            ">
+                ${product.description}
+            </p>
+
+            <div style="
+                margin-top:20px;
+                background:#fff6f9;
+                padding:20px;
+                border-radius:18px;
+            ">
+                <strong>Product details</strong>
+
+                <ul style="
+                    margin-top:10px;
+                    padding-left:20px;
+                    color:#866a76;
+                    line-height:1.9;
+                ">
+                    <li>SHALY beauty collection</li>
+                    <li>Designed for everyday self-care</li>
+                    <li>Pink-inspired beauty aesthetic</li>
+                    <li>Suitable for personal beauty routines</li>
+                </ul>
+
+            </div>
+
+            <button
+                class="primary-btn full-btn"
+                onclick="addToCart(${product.id});closeModal('productModal')">
+                Add to Beauty Bag — ₱${product.price.toLocaleString()}
+            </button>
+
+        </div>
+    `;
+
+    openModal("productModal");
+}
+
+
+/* =====================================================
+   CART
+===================================================== */
+
+function saveCart(){
+
+    localStorage.setItem(
+        "shalyCart",
+        JSON.stringify(cart)
+    );
+
+    updateCartCount();
+}
+
+
+function addToCart(id){
+
+    const existing=cart.find(item=>item.id===id);
+
+    if(existing){
+        existing.qty++;
+    }else{
+        cart.push({
+            id:id,
+            qty:1
+        });
+    }
+
+    saveCart();
+
+    const product=products.find(p=>p.id===id);
+
+    showToast(`${product.name} added to your beauty bag.`);
+}
+
+
+function updateCartCount(){
+
+    const count=cart.reduce(
+        (total,item)=>total+item.qty,
+        0
+    );
+
+    document.getElementById("cartCount").textContent=count;
+}
+
+
+function openCart(){
+
+    renderCart();
+
+    openModal("cartModal");
+}
+
+
+function renderCart(){
+
+    const container=document.getElementById("cartItems");
+
+    if(cart.length===0){
+
+        container.innerHTML=`
+            <div class="empty">
+                <div style="font-size:40px;">🛍</div>
+                <h3>Your beauty bag is empty.</h3>
+                <p>Add something pretty from the shop.</p>
+            </div>
+        `;
+
+        document.getElementById("cartTotal").textContent="₱0";
+
+        return;
+    }
+
+    let total=0;
+
+    container.innerHTML=cart.map(item=>{
+
+        const product=products.find(
+            p=>p.id===item.id
+        );
+
+        const subtotal=product.price*item.qty;
+
+        total+=subtotal;
+
+        return `
+
+        <div class="cart-item">
+
+            <img src="${product.image}" alt="${product.name}">
+
+            <div class="cart-details">
+
+                <h4>${product.name}</h4>
+
+                <small>
+                    ₱${product.price.toLocaleString()} each
+                </small>
+
+                <div class="qty">
+
+                    <button onclick="changeQty(${product.id},-1)">
+                        −
+                    </button>
+
+                    <strong>${item.qty}</strong>
+
+                    <button onclick="changeQty(${product.id},1)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div style="text-align:right;">
+
+                <strong style="color:#8f3d60;">
+                    ₱${subtotal.toLocaleString()}
+                </strong>
+
+                <br>
+
+                <button
+                    class="remove"
+                    onclick="removeFromCart(${product.id})">
+                    Remove
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    }).join("");
+
+    document.getElementById("cartTotal").textContent=
+        "₱"+total.toLocaleString();
+}
+
+
+function changeQty(id,amount){
+
+    const item=cart.find(
+        item=>item.id===id
+    );
+
+    if(!item)return;
+
+    item.qty+=amount;
+
+    if(item.qty<=0){
+        cart=cart.filter(
+            item=>item.id!==id
+        );
+    }
+
+    saveCart();
+    renderCart();
+}
+
+
+function removeFromCart(id){
+
+    cart=cart.filter(
+        item=>item.id!==id
+    );
+
+    saveCart();
+    renderCart();
+
+    showToast("Item removed from your beauty bag.");
+}
+
+
+/* =====================================================
+   LOGIN / REGISTER
+===================================================== */
+
+function openLogin(){
+
+    if(currentUser){
+
+        showToast(`You're logged in as ${currentUser.name}.`);
+        return;
+    }
+
+    openModal("loginModal");
+}
+
+
+function registerUser(event){
+
+    event.preventDefault();
+
+    const name=
+        document.getElementById("registerName").value.trim();
+
+    const email=
+        document.getElementById("registerEmail").value
+        .trim()
+        .toLowerCase();
+
+    const password=
+        document.getElementById("registerPassword").value;
+
+    const confirm=
+        document.getElementById("registerConfirm").value;
+
+    if(password!==confirm){
+
+        showToast("Passwords do not match.");
+        return;
+    }
+
+    if(accounts.some(
+        account=>account.email===email
+    )){
+
+        showToast("An account with this email already exists.");
+        return;
+    }
+
+    const account={
+        id:Date.now(),
+        name,
+        email,
+        password,
+        history:[]
+    };
+
+    accounts.push(account);
+
+    localStorage.setItem(
+        "shalyAccounts",
+        JSON.stringify(accounts)
+    );
+
+    currentUser=account;
+
+    localStorage.setItem(
+        "shalyCurrentUser",
+        JSON.stringify(currentUser)
+    );
+
+    closeModal("registerModal");
+
+    updateUserArea();
+
+    showToast(`Welcome to SHALY, ${name}!`);
+
+    event.target.reset();
+}
+
+
+function loginUser(event){
+
+    event.preventDefault();
+
+    const email=
+        document.getElementById("loginEmail").value
+        .trim()
+        .toLowerCase();
+
+    const password=
+        document.getElementById("loginPassword").value;
+
+    const account=accounts.find(
+        account=>
+            account.email===email &&
+            account.password===password
+    );
+
+    if(!account){
+
+        showToast("Incorrect email or password.");
+        return;
+    }
+
+    currentUser=account;
+
+    localStorage.setItem(
+        "shalyCurrentUser",
+        JSON.stringify(currentUser)
+    );
+
+    closeModal("loginModal");
+
+    updateUserArea();
+
+    showToast(`Welcome back, ${account.name}!`);
+
+    event.target.reset();
+}
+
+
+function logout(){
+
+    currentUser=null;
+
+    localStorage.removeItem(
+        "shalyCurrentUser"
+    );
+
+    updateUserArea();
+
+    showToast("You have been logged out.");
+}
+
+
+function updateUserArea(){
+
+    const area=document.getElementById("userArea");
+
+    if(currentUser){
+
+        area.innerHTML=`
+
+            <div
+                class="user-name"
+                onclick="accountMenu()">
+                Hi, ${currentUser.name.split(" ")[0]} ✦
+            </div>
+
+        `;
+
+    }else{
+
+        area.innerHTML=`
+
+            <button
+                class="icon-btn"
+                onclick="openLogin()"
+                title="Login">
+                ♡
+            </button>
+
+        `;
+    }
+}
+
+
+function accountMenu(){
+
+    const choice=confirm(
+        `Logged in as ${currentUser.name}.\n\nPress OK to log out.`
+    );
+
+    if(choice){
+        logout();
+    }
+}
+
+
+function switchToRegister(){
+
+    closeModal("loginModal");
+    openModal("registerModal");
+}
+
+
+function switchToLogin(){
+
+    closeModal("registerModal");
+    openModal("loginModal");
+}
+
+
+/* =====================================================
+   CHECKOUT — LOGIN REQUIRED
+===================================================== */
+
+function checkout(){
+
+    if(!currentUser){
+
+        closeModal("cartModal");
+
+        setTimeout(()=>{
+
+            alert(
+                "Please log in or create a SHALY account before purchasing."
+            );
+
+            openModal("loginModal");
+
+        },200);
+
+        return;
+    }
+
+    if(cart.length===0){
+
+        showToast("Your beauty bag is empty.");
+        return;
+    }
+
+    document.getElementById("checkoutName").textContent=
+        currentUser.name;
+
+    closeModal("cartModal");
+
+    openModal("checkoutModal");
+}
+
+
+function completePurchase(event){
+
+    event.preventDefault();
+
+    if(!currentUser){
+
+        closeModal("checkoutModal");
+        openLogin();
+
+        return;
+    }
+
+    const address=
+        document.getElementById("address").value;
+
+    const phone=
+        document.getElementById("phone").value;
+
+    const payment=
+        document.getElementById("payment").value;
+
+    const total=cart.reduce(
+        (sum,item)=>{
+
+            const product=products.find(
+                p=>p.id===item.id
+            );
+
+            return sum+(product.price*item.qty);
+
+        },0
+    );
+
+    const order={
+
+        orderNumber:
+            "SH"+Date.now().toString().slice(-8),
+
+        date:new Date().toLocaleString(),
+
+        items:cart.map(item=>{
+
+            const product=products.find(
+                p=>p.id===item.id
+            );
+
+            return {
+                name:product.name,
+                qty:item.qty,
+                price:product.price
+            };
+
+        }),
+
+        total,
+        address,
+        phone,
+        payment
+
+    };
+
+    currentUser.history=
+        currentUser.history || [];
+
+    currentUser.history.unshift(order);
+
+    accounts=accounts.map(
+        account=>
+            account.id===currentUser.id
+            ?currentUser
+            :account
+    );
+
+    localStorage.setItem(
+        "shalyAccounts",
+        JSON.stringify(accounts)
+    );
+
+    localStorage.setItem(
+        "shalyCurrentUser",
+        JSON.stringify(currentUser)
+    );
+
+    cart=[];
+
+    saveCart();
+
+    closeModal("checkoutModal");
+
+    event.target.reset();
+
+    showToast(
+        `Order ${order.orderNumber} placed successfully!`
+    );
+}
+
+
+/* =====================================================
+   PURCHASE HISTORY
+===================================================== */
+
+function openHistory(){
+
+    if(!currentUser){
+
+        alert(
+            "Please log in to view your purchase history."
+        );
+
+        openLogin();
+
+        return;
+    }
+
+    renderHistory();
+
+    openModal("historyModal");
+}
+
+
+function renderHistory(){
+
+    const container=
+        document.getElementById("historyItems");
+
+    const history=currentUser.history || [];
+
+    if(history.length===0){
+
+        container.innerHTML=`
+            <div class="empty">
+                <div style="font-size:40px;">♡</div>
+                <h3>No purchases yet.</h3>
+                <p>Your SHALY orders will appear here.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML=history.map(order=>`
+
+        <div class="history-item">
+
+            <strong>
+                Order #${order.orderNumber}
+            </strong>
+
+            <p>
+                ${order.date}
+            </p>
+
+            <p>
+                ${order.items.map(
+                    item=>
+                    `${item.name} × ${item.qty}`
+                ).join("<br>")}
+            </p>
+
+            <p>
+                <strong>Total: ₱${order.total.toLocaleString()}</strong>
+            </p>
+
+            <p>
+                Payment: ${order.payment}
+            </p>
+
+        </div>
+
+    `).join("");
+}
+
+
+/* =====================================================
+   MODALS
+===================================================== */
+
+function openModal(id){
+
+    document.getElementById(id)
+        .classList.add("show");
+}
+
+
+function closeModal(id){
+
+    document.getElementById(id)
+        .classList.remove("show");
+}
+
+
+window.addEventListener("click",function(event){
+
+    document.querySelectorAll(".modal").forEach(modal=>{
+
+        if(event.target===modal){
+            modal.classList.remove("show");
+        }
+
+    });
+
+});
+
+
+/* =====================================================
+   FAVORITES
+===================================================== */
+
+function toggleFavorite(id){
+
+    const product=products.find(
+        p=>p.id===id
+    );
+
+    showToast(
+        `${product.name} added to your favorites ♡`
+    );
+}
+
+
+/* =====================================================
+   CONTACT FORM
+===================================================== */
+
+function sendMessage(event){
+
+    event.preventDefault();
+
+    event.target.reset();
+
+    showToast(
+        "Thank you! Your message has been sent to SHALY."
+    );
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+function showToast(message){
+
+    const toast=
+        document.getElementById("toast");
+
+    toast.textContent=message;
+
+    toast.classList.add("show");
+
+    setTimeout(()=>{
+
+        toast.classList.remove("show");
+
+    },3000);
+}
+
+
+/* =====================================================
+   DEAL SCROLL
+===================================================== */
+
+function scrollToDeals(){
+
+    document.getElementById("deals")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+}
+
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+renderHome();
+renderShop();
+updateCartCount();
+updateUserArea();
+
+</script>
+
+</body>
+</html>
